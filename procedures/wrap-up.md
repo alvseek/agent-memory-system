@@ -16,7 +16,7 @@ Run silently and give one final report. Call `/update-memory` without arguments.
 
 If both lists are empty, report "No open items declared from this session."
 
-Include any **Needs review** knowledge edits in the final report, separate from saved changes.
+Include any **Needs review** reasoning or knowledge changes in the final report, separate from saved changes.
 
 @start storage id="wrap-up.finish" ref="procedures/memory/storage-backends/{backend}.md" target="wrap-up.finish"
 @end storage

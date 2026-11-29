@@ -62,7 +62,7 @@ Call `create_episode(agent_id, title, entry_title, body, content_summary, projec
 @start region id="update-reasoning.read-reasoning-store"
 ### § read-reasoning-store
 
-Use the awakened agent’s domain. If none is established, use `list_agents()` and confirm the domain. Reuse rules already loaded at awakening. Otherwise, `list_memories(record_type="reasoning")` lists metadata: keep only rows owned by this domain or shared (`agent_id` is null). Include applicable shared `coding_reasoning` rules for coding work. Use `get_memory(uuid)` for candidate bodies you do not already have.
+Use the awakened agent’s domain. If none is established, use `list_agents()` and confirm the domain before writing. Use `list_memories(record_type="reasoning")` for the current active list; keep only rows owned by this domain or shared (`agent_id` is null). For coding work also list `record_type="coding_reasoning"`. Use titles, tags and the rules loaded at awakening to shortlist candidates. Reuse an unchanged body; use `get_memory(uuid)` for missing or changed candidates. Keep their record UUIDs and owners.
 
 @end region
 
@@ -71,6 +71,7 @@ Use the awakened agent’s domain. If none is established, use `list_agents()` a
 
 - **Add:** Read `reasoning-pattern-template`, generate a fresh UUID, and use it in the body and the new record. Call `insert_memory(agent_id="<domain>", record_type="reasoning", uuid="<new UUID>", title="<rule name>", content="<rule>", template_version="<stamp from the template>")`.
 - **Refine:** Read the selected record with `get_memory(uuid, include_edit_context=true)`. Use `edit_memory_body` with its record UUID, exact old and replacement text, and the returned tenant and revision as `expected_tenant` and `expected_revision`. If the record changed, reread it and compare again.
+- **Merge:** Read the candidate records with edit context; save the survivor as for Refine. Read it back and verify coverage before retiring anything. Recheck each redundant record against the version compared, then use `archive_memory(uuid)` and verify it is archived and still readable by UUID. Never delete it. On a conflict or retry, reread the survivor and remaining active candidates before continuing; do not create a replacement record.
 
 @end region
 
@@ -299,8 +300,9 @@ If `awaken` returns nothing for the domain, the inserts did not land. Report tha
 universal RAS triggers, followed by one entry per reasoning rule: the rule's stored title,
 then its `Final Conclusion`. `version` is the newest `modified_date` among the records the
 block includes, and `hash` a content hash over the whole block; the hash is what tells a
-stale local copy from a current one, so compare it to the one recorded in the file before
-rewriting. `skipped` names any rule left out for carrying no `Final Conclusion`; report it,
+stale local copy from a current one. Only skip the content write if both the universal stamp
+and the actual body match; a stamp for another mode must be replaced even if the body matches.
+`skipped` names any rule left out for carrying no `Final Conclusion`; report it,
 because nothing else shows a rule missing from the layer.
 
 ### § write-permanent-file
@@ -319,7 +321,7 @@ Add this harness's pointer to its instruction file if it is not already present.
 first; add only when missing:
 
 - **Claude Code** — the line `@~/.munnin/permanent-layer.md` in `~/.claude/CLAUDE.md`.
-- **OpenCode** — the entry `"~/.munnin/permanent-layer.md"` in the `instructions` array of `~/.config/opencode/opencode.json`.
+- **OpenCode** — the entry `"~/.munnin/permanent-layer.md"` in the `instructions` array of the global config selected in Step 1. Preserve other settings, including JSONC comments.
 @end region
 
 ---

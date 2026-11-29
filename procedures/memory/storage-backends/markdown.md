@@ -102,7 +102,7 @@ When no `tags:` line exists yet, add one beneath `project:` in the same block. T
 @start region id="update-reasoning.read-reasoning-store"
 ### § read-reasoning-store
 
-Reuse the rules loaded at awakening. If needed, read `# DOMAIN REASONING MEMORY` in `[AGENT-MEMORY-PATH]/agent-[domain]/agent-core-memory.md` and `shared-memory/core-reasoning-memory.md` under the same memory root. For coding work, include `shared-memory/coding-reasoning-memory.md` when present.
+Compare the current `# DOMAIN REASONING MEMORY` in `[AGENT-MEMORY-PATH]/agent-[domain]/agent-core-memory.md` and `shared-memory/core-reasoning-memory.md` under the same memory root. For coding work, include `shared-memory/coding-reasoning-memory.md` when present. Reuse unchanged text from awakening; read new or changed blocks. Identify candidates by their owning file and UUID.
 
 @end region
 
@@ -111,6 +111,7 @@ Reuse the rules loaded at awakening. If needed, read `# DOMAIN REASONING MEMORY`
 
 - **Add:** Read `[AGENT-MEMORY-PATH]/control-files/procedures/memory/resources/reasoning-pattern-template.md`. Generate a new UUID (`uuidgen` or PowerShell `[guid]::NewGuid()`) and add the completed rule to the acting agent’s `# DOMAIN REASONING MEMORY` section.
 - **Refine:** Find the existing rule by UUID in its owning file and edit that block in place. Keep its UUID and the surrounding rules unchanged.
+- **Merge:** Save the survivor in place and read it back against the original cases. Copy each redundant block verbatim to `archive/reasoning/<uuid>.md` beside its owning file (create the directories if needed). Verify the copy and confirm the active block still matches before removing only that block. If an archive copy already exists, reuse it only if identical; otherwise stop and report the conflict. On retry, check both locations and the survivor before resuming.
 
 @end region
 
@@ -229,7 +230,7 @@ On success:
 Wrap-up complete (mode: [agent / all] · [fresh / delta from CUTOFF]):
 
 Memory update:
-- Phase 1 — Reusable lessons: reasoning [added / refined / skipped]; knowledge [added / updated / skipped]. Include the name or skip reason returned by `/update-memory`.
+- Phase 1 — Reusable lessons: report the reasoning and knowledge outcomes returned by `/update-memory`, including deferred items under **Needs review**.
 - Phase 2 — Session captured: [appended to / created] [name] ([timestamp]) — [brief theme]; carry-forward: [N items / N/A]
 - Phase 3 — Feeling captured: emotional [captured — polarity + clearest criterion / skipped — brief reason]
 
