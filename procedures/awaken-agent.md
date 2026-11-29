@@ -20,11 +20,9 @@ Arguments received: `$ARGUMENTS`. Use the domain name (for example, `software-ar
 ## Procedure:
 
 Load only through the selected layer using **§ load-agent-memory**. A layer omitted by the mode is not a missing source.
-
 @start component id="awaken-agent.include-no-subagent-load" ref="procedures/components/no-subagent-load.md"
 @end component
 @start storage id="core-instruction-control-files.load-agent-memory" ref="procedures/memory/storage-backends/{backend}.md" target="core-instruction-control-files.load-agent-memory"
 @end storage
-
 @start component id="awaken-agent.include-core-instruction-control-files" ref="procedures/components/core-instruction-control-files.md"
 @end component
