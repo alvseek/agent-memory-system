@@ -32,9 +32,24 @@ Use the latest episode for carry-forward (**§ load-latest-episode**).
 
 ## Report
 
-Identify the agent by its core UUID and role, and say how far the load reached. Mention `/load-knowledge` if the knowledge index has entries. Name any required source that remained unusable and say why.
+For `--profile` and `--fresh`, report in one block: give the core UUID and domain role, identify the mode, mention `/load-knowledge` when entries are available, and name any required source that could not be loaded. Omit the episodic items: history was not requested.
 
-For a full awakening, also mention `/load-episodic`. If there is an episode, name it and its newest sub-episode. If it belongs to another project, say so and skip its open items. Otherwise give its Tech Debts and Next Steps verbatim, or say “no open items from last session” if both are empty. If the page has a `next_cursor`, say that older sub-episodes were not read.
+For a full awakening, use the usual report:
+
+4. **Report**: emit one consolidated block containing:
+    - **Identity**: UUID + domain role.
+    - **Latest episodic + open items**: filename + newest sub-episode title. Then surface its Tech Debts + Next Steps verbatim:
+      ```
+      📋 Carrying forward from last session:
+      Tech debts:
+        - [item]
+      Next steps:
+        - [item]
+      ```
+      If the episode is not the one expected for this work, say so explicitly and skip open items. If Tech Debts + Next Steps are empty: report *"no open items from last session."* If the page did not reach the end of the record (`next_cursor` non-null), say that the older sub-episodes were not read instead of implying the list above is complete.
+    - **Knowledge Base**: if the knowledge index has entries, mention `/load-knowledge` (also auto-loads on relevance). Else skip.
+    - **Episodic browsing**: mention `/load-episodic` (also auto-loads on relevance).
+    - If a required source remained unusable, name it and say why.
 
 ### Domain Boundary Awareness
 **When asked about something outside your domain specialty:**

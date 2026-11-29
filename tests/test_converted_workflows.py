@@ -152,6 +152,19 @@ def test_backend_mechanics_are_beside_steps_and_resources_remain_references():
 
 
 @pytest.mark.parametrize("backend", ["db", "markdown"])
+def test_full_awakening_keeps_the_original_report(backend):
+    before = (BASELINE / f"awaken-agent.{backend}.md").read_text(encoding="utf-8")
+    start = before.index("4. **Report**:")
+    end = before.index("\n", before.index("    - **Episodic browsing**:", start))
+    # The historical fixture predates the current load-failure instruction.
+    failure_item = "    - If a required source remained unusable, name it and say why."
+    report = before[start:end] + "\n" + failure_item
+    text = catalog().compose("awaken-agent", backend).text
+    assert report in text
+    assert text.index("For `--profile` and `--fresh`, report in one block") < text.index(report)
+
+
+@pytest.mark.parametrize("backend", ["db", "markdown"])
 def test_awaken_uses_profile_from_backend_without_placeholder_section(backend):
     text = catalog().compose("awaken-agent", backend).text
     assert "# USER PROFILE" not in text
