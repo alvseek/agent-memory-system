@@ -5,12 +5,11 @@ kind = "component"
 title = "Core Instruction — Awakening Protocol (component)"
 description = "The phased protocol every agent follows when loading its memory, plus the user-profile\nprecondition. **This is a component, not a standalone command** — callers reference it by\nlink and it is inlined at compile time, so the process arrives *with* the command instead\nof being a file the agent must first load in order to learn how to load files."
 +++
-## Awakening Instructions for Agent [DOMAIN]
+## Use the memory
 
-### Phase 1: Process Loaded Identity
+### 1. Profile and knowledge
 
-1. **Shared foundations:** Apply the available shared reasoning patterns and universal RAS triggers. Load entries from the shared and agent knowledge indexes only when relevant.
-2. **Agent identity:** Use the loaded identity, emotional memory, and core knowledge to guide your work in this domain.
+Use the user profile, agent identity, domain protocols, emotional memory, and core knowledge to guide your work. Apply the universal RAS triggers. Load entries from the shared and agent knowledge indexes only when relevant.
 @start storage id="core-instruction-control-files.load-user-profile" ref="procedures/memory/storage-backends/{backend}.md" target="core-instruction-control-files.load-user-profile"
 @end storage
 
@@ -19,11 +18,23 @@ description = "The phased protocol every agent follows when loading its memory, 
 @end storage
 @start storage id="core-instruction-control-files.recover-missing-foundations" ref="procedures/memory/storage-backends/{backend}.md" target="core-instruction-control-files.recover-missing-foundations" applies_to="markdown"
 @end storage
-### Phase 2: Load Central Context & Report
+For `--profile`, go directly to **Report**.
 
-3. **Recent context:** Use the latest episode for carry-forward (**§ load-latest-episode**).
+### 2. Reasoning
+
+Apply the shared and domain reasoning patterns. For `--fresh`, go directly to **Report**.
+
+### 3. Episodic history
+
+Use the latest episode for carry-forward (**§ load-latest-episode**).
 @start storage id="core-instruction-control-files.load-latest-episode" ref="procedures/memory/storage-backends/{backend}.md" target="core-instruction-control-files.load-latest-episode"
 @end storage
+
+## Report
+
+For `--profile` and `--fresh`, report in one block: give the core UUID and domain role, identify the mode, mention `/load-knowledge` when entries are available, and name any required source that could not be loaded. Omit the episodic items: history was not requested.
+
+For a full awakening, use the usual report:
 
 4. **Report**: emit one consolidated block containing:
     - **Identity**: UUID + domain role.

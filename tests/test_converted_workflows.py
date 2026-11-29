@@ -135,7 +135,11 @@ def test_backend_mechanics_are_beside_steps_and_resources_remain_references():
     assert text.index("### § save\n") > text.index("## 2. Save")
     assert "template_version" in text and "reasoning-pattern-template" in text
     awakening = composed.compose("awaken-agent", "db").text
-    assert awakening.index("### § load-agent-memory") < awakening.index("### Step 2:")
+    assert awakening.index("### § load-agent-memory") < awakening.index("## Use the memory")
+    for backend in ("db", "markdown"):
+        text = composed.compose("awaken-agent", backend).text
+        assert text.index("For `--profile`, go directly") < text.index("### 2. Reasoning")
+        assert text.index("For `--fresh`, go directly") < text.index("### 3. Episodic history")
     for name in composed.procedures:
         db = composed.compose(name, "db").text
         assert "## Storage Mechanics" not in db
@@ -145,6 +149,19 @@ def test_backend_mechanics_are_beside_steps_and_resources_remain_references():
         assert "## Templates (inlined)" not in db
     assert composed.compose("wrap-up", "markdown").calls == ("update-memory", "push-memory")
     assert composed.compose("wrap-up", "db").calls == ("update-memory",)
+
+
+@pytest.mark.parametrize("backend", ["db", "markdown"])
+def test_full_awakening_keeps_the_original_report(backend):
+    before = (BASELINE / f"awaken-agent.{backend}.md").read_text(encoding="utf-8")
+    start = before.index("4. **Report**:")
+    end = before.index("\n", before.index("    - **Episodic browsing**:", start))
+    # The historical fixture predates the current load-failure instruction.
+    failure_item = "    - If a required source remained unusable, name it and say why."
+    report = before[start:end] + "\n" + failure_item
+    text = catalog().compose("awaken-agent", backend).text
+    assert report in text
+    assert text.index("For `--profile` and `--fresh`, report in one block") < text.index(report)
 
 
 @pytest.mark.parametrize("backend", ["db", "markdown"])
