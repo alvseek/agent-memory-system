@@ -23,7 +23,9 @@ genuinely cannot tell.
 | Harness | Pointer target |
 |---|---|
 | Claude Code | `@~/.munnin/permanent-layer.md` in `~/.claude/CLAUDE.md` |
-| OpenCode | `"~/.munnin/permanent-layer.md"` in the `instructions` array of `~/.config/opencode/opencode.json` |
+| OpenCode | `"~/.munnin/permanent-layer.md"` in `instructions` in the existing global `~/.config/opencode/opencode.json` or `opencode.jsonc` |
+
+Use the existing OpenCode file; do not create a second config to add a pointer. If neither exists, use `opencode.json`. If both exist, reuse an existing effective pointer or resolve which config to edit before changing either file.
 
 ### Step 2: Fetch the block
 
@@ -59,4 +61,3 @@ The operations referenced above — **§ fetch-permanent-layer**, **§ write-per
 See the seam contract at `[STORAGE-BACKENDS-PATH]/README.md`.
 
 ---
-

@@ -30,10 +30,10 @@ Review what’s new in this chat. For the first memory update, review from the b
 
 Review only the work identified in Phase 0.
 
-- **Reasoning:** Propose a lesson only when it gives the agent a reusable rule for future decisions, supported by recurring experience or the user’s explicit decision to apply it going forward. Pass the rule and a concrete example to `/update-reasoning`; use its outcome and rule name in the report.
-- **Knowledge:** If the conversation produced a reusable finding worth looking up again across projects, pass the finding and its supporting evidence to `/update-knowledge`. When running under wrap-up, identify the call as unattended. If it returns `Needs review`, continue the remaining phases and include that item in the final report without counting it as saved.
+- **Reasoning:** Pass a reusable decision rule and a concrete example to `/update-reasoning` when recurring experience or the user’s explicit decision supports it, or when the example shows that existing guidance gives a wrong or incomplete answer. Let the writer compare existing rules and decide whether to skip, refine, merge or add. Evaluate the rules implicated by this lesson, not the entire store.
+- **Knowledge:** If the conversation produced a reusable finding worth looking up again across projects, pass the finding and its supporting evidence to `/update-knowledge`.
 
-Skip either step when nothing qualifies or the lesson was already saved during this conversation.
+Skip a lesson already saved in this conversation unless new evidence changes it. When nothing qualifies, skip the step. Under wrap-up, identify both calls as unattended. For `Needs review`, continue the remaining phases and report the item without counting it as saved.
 
 ---
 
@@ -69,7 +69,7 @@ Report completion only after all required writes succeed. If the update is incom
 Mode: [fresh / delta since <previous successful update in this conversation>]
 
 Phase 1 — Reusable lessons (scope: [full session / delta since CUTOFF]):
-- Reasoning pattern: [added / refined / skipped] — [rule name if evaluated; otherwise why skipped]
+- Reasoning pattern: [added / refined / merged / skipped / Needs review] — [rule names and outcome; for review, the proposed change and what is needed]
 - Knowledge: [added / updated / skipped / Needs review] — [entry name and outcome; for review, the proposed change and what is needed]
 
 Phase 2 — Session captured:
