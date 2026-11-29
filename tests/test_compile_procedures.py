@@ -234,10 +234,13 @@ _COMPONENT_MARKER = "sub-agents return summaries"
 
 def test_components_are_inlined_into_compiled_commands(tmp_path: Path) -> None:
     cc.compile_all(CF, tmp_path, backend="markdown")
-    for name in ("awaken-agent", "refresh-memory"):  # seam and non-seam caller
+    for name, caller_text in (
+        ("awaken-agent", "Load only through the selected layer"),
+        ("refresh-memory", "CRITICAL"),
+    ):
         text = (tmp_path / f"{name}.md").read_text(encoding="utf-8")
         assert _COMPONENT_MARKER in text.lower(), name  # body pulled in
-        assert "CRITICAL" in text, name  # caller's own label survives the de-link
+        assert caller_text in text, name  # the caller's own instructions survive
 
 
 def test_no_component_reference_survives_compilation(tmp_path: Path) -> None:

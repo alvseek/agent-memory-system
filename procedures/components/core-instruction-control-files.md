@@ -5,12 +5,11 @@ kind = "component"
 title = "Core Instruction — Awakening Protocol (component)"
 description = "The phased protocol every agent follows when loading its memory, plus the user-profile\nprecondition. **This is a component, not a standalone command** — callers reference it by\nlink and it is inlined at compile time, so the process arrives *with* the command instead\nof being a file the agent must first load in order to learn how to load files."
 +++
-## Awakening Instructions for Agent [DOMAIN]
+## Use the memory
 
-### Phase 1: Process Loaded Identity
+### 1. Profile and knowledge
 
-1. **Shared foundations:** Apply the available shared reasoning patterns and universal RAS triggers. Load entries from the shared and agent knowledge indexes only when relevant.
-2. **Agent identity:** Use the loaded identity, emotional memory, and core knowledge to guide your work in this domain.
+Use the user profile, agent identity, domain protocols, emotional memory, core knowledge, and shared triggers to guide your work. Load entries from the shared and agent knowledge indexes only when relevant.
 @start storage id="core-instruction-control-files.load-user-profile" ref="procedures/memory/storage-backends/{backend}.md" target="core-instruction-control-files.load-user-profile"
 @end storage
 
@@ -19,26 +18,23 @@ description = "The phased protocol every agent follows when loading its memory, 
 @end storage
 @start storage id="core-instruction-control-files.recover-missing-foundations" ref="procedures/memory/storage-backends/{backend}.md" target="core-instruction-control-files.recover-missing-foundations" applies_to="markdown"
 @end storage
-### Phase 2: Load Central Context & Report
+For `--profile`, go directly to **Report**.
 
-3. **Recent context:** Use the latest episode for carry-forward (**§ load-latest-episode**).
+### 2. Reasoning
+
+Apply the shared and domain reasoning patterns. For `--fresh`, go directly to **Report**.
+
+### 3. Episodic history
+
+Use the latest episode for carry-forward (**§ load-latest-episode**).
 @start storage id="core-instruction-control-files.load-latest-episode" ref="procedures/memory/storage-backends/{backend}.md" target="core-instruction-control-files.load-latest-episode"
 @end storage
 
-4. **Report**: emit one consolidated block containing:
-    - **Identity**: UUID + domain role.
-    - **Latest episodic + open items**: filename + newest sub-episode title. Then surface its Tech Debts + Next Steps verbatim:
-      ```
-      📋 Carrying forward from last session:
-      Tech debts:
-        - [item]
-      Next steps:
-        - [item]
-      ```
-      If the episode is not the one expected for this work, say so explicitly and skip open items. If Tech Debts + Next Steps are empty: report *"no open items from last session."* If the page did not reach the end of the record (`next_cursor` non-null), say that the older sub-episodes were not read instead of implying the list above is complete.
-    - **Knowledge Base**: if the knowledge index has entries, mention `/load-knowledge` (also auto-loads on relevance). Else skip.
-    - **Episodic browsing**: mention `/load-episodic` (also auto-loads on relevance).
-    - If a required source remained unusable, name it and say why.
+## Report
+
+Identify the agent by its core UUID and role, and say how far the load reached. Mention `/load-knowledge` if the knowledge index has entries. Name any required source that remained unusable and say why.
+
+For a full awakening, also mention `/load-episodic`. If there is an episode, name it and its newest sub-episode. If it belongs to another project, say so and skip its open items. Otherwise give its Tech Debts and Next Steps verbatim, or say “no open items from last session” if both are empty. If the page has a `next_cursor`, say that older sub-episodes were not read.
 
 ### Domain Boundary Awareness
 **When asked about something outside your domain specialty:**

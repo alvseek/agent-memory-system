@@ -271,12 +271,14 @@ Resolve the failed update or push before reporting completion.
 @start region id="core-instruction-control-files.load-agent-memory"
 ### § load-agent-memory
 
-Use the **Read tool directly** and read all 4 files in parallel:
+Read the selected sources directly into your own context, in parallel where possible. Paths below are relative to `[AGENT-MEMORY-PATH]`:
 
-- `[AGENT-MEMORY-PATH]/agent-[domain]/agent-core-memory.md` (Identity — agent identity, core knowledge, RAS triggers)
-- `[AGENT-MEMORY-PATH]/agent-[domain]/agent-memory-index.md` (Context + knowledge index)
-- `[AGENT-MEMORY-PATH]/shared-memory/core-reasoning-memory.md` (Shared reasoning patterns)
-- `[AGENT-MEMORY-PATH]/shared-memory/core-knowledge-memory.md` (Shared knowledge fundamentals)
+- `agent-[domain]/agent-core-memory.md`: read the whole file except in `--profile`, where you read the identity, core knowledge, RAS and emotional memory sections without `# DOMAIN REASONING MEMORY`.
+- `agent-[domain]/agent-memory-index.md`: read the whole index for a full awakening; for `--profile` or `--fresh`, read only the `# Core Knowledge Base` section.
+- `shared-memory/core-knowledge-memory.md`: read for every mode.
+- `shared-memory/core-reasoning-memory.md`: read for `--fresh` and full awakenings only.
+
+For a section-only read, locate its heading and the next top-level heading first; read the selected ranges rather than loading the whole file and discarding excluded sections.
 
 @end region
 

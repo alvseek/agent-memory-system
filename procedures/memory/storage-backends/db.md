@@ -189,7 +189,7 @@ If every required write succeeded, report “Wrap-up complete” followed by the
 @start region id="core-instruction-control-files.load-agent-memory"
 ### § load-agent-memory
 
-**One call** — `awaken(domain)` (MCP tool) or `GET /api/awaken?agent_id=<domain>` (HTTP). It assembles and returns the agent's memory payload from Valaskjalf server-side, **project-blind**: no project is accepted or resolved, so `latest_episode` is the newest episode overall and the caller selects its own out of the index.
+Make **one call**: `awaken(domain)` for a full awakening, `awaken(domain, mode="fresh")` for `--fresh`, or `awaken(domain, mode="profile")` for `--profile`. Over HTTP use `GET /api/awaken?agent_id=<domain>` with the same optional `mode` query parameter. Read the whole response. Full history is project-blind: `latest_episode` is the newest episode across projects.
 
 @end region
 

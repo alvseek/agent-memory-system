@@ -135,7 +135,11 @@ def test_backend_mechanics_are_beside_steps_and_resources_remain_references():
     assert text.index("### § save\n") > text.index("## 2. Save")
     assert "template_version" in text and "reasoning-pattern-template" in text
     awakening = composed.compose("awaken-agent", "db").text
-    assert awakening.index("### § load-agent-memory") < awakening.index("### Step 2:")
+    assert awakening.index("### § load-agent-memory") < awakening.index("## Use the memory")
+    for backend in ("db", "markdown"):
+        text = composed.compose("awaken-agent", backend).text
+        assert text.index("For `--profile`, go directly") < text.index("### 2. Reasoning")
+        assert text.index("For `--fresh`, go directly") < text.index("### 3. Episodic history")
     for name in composed.procedures:
         db = composed.compose(name, "db").text
         assert "## Storage Mechanics" not in db
