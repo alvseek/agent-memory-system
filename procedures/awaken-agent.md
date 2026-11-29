@@ -17,7 +17,7 @@ Load agent memory and activate a domain-specific agent.
 
 ---
 
-## Procedure
+## Procedure:
 
 ### Step 1: Load the Awakening Set
 
