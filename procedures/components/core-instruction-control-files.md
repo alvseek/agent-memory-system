@@ -9,7 +9,7 @@ description = "The phased protocol every agent follows when loading its memory, 
 
 ### 1. Profile and knowledge
 
-Use the user profile, agent identity, domain protocols, emotional memory, core knowledge, and shared triggers to guide your work. Load entries from the shared and agent knowledge indexes only when relevant.
+Use the user profile, agent identity, domain protocols, emotional memory, and core knowledge to guide your work. Apply the universal RAS triggers. Load entries from the shared and agent knowledge indexes only when relevant.
 @start storage id="core-instruction-control-files.load-user-profile" ref="procedures/memory/storage-backends/{backend}.md" target="core-instruction-control-files.load-user-profile"
 @end storage
 

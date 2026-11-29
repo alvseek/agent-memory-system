@@ -271,7 +271,7 @@ Resolve the failed update or push before reporting completion.
 @start region id="core-instruction-control-files.load-agent-memory"
 ### § load-agent-memory
 
-Read the selected sources directly into your own context, in parallel where possible. Paths below are relative to `[AGENT-MEMORY-PATH]`:
+Use the **Read tool directly**. For a full awakening, read all four files in parallel. For `--profile` and `--fresh`, read only the files or sections specified below, in parallel where possible. Paths are relative to `[AGENT-MEMORY-PATH]`:
 
 - `agent-[domain]/agent-core-memory.md`: read the whole file except in `--profile`, where you read the identity, core knowledge, RAS and emotional memory sections without `# DOMAIN REASONING MEMORY`.
 - `agent-[domain]/agent-memory-index.md`: read the whole index for a full awakening; for `--profile` or `--fresh`, read only the `# Core Knowledge Base` section.
