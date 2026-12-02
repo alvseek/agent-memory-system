@@ -30,7 +30,7 @@ Review what’s new in this chat. For the first memory update, review from the b
 
 Review only the work identified in Phase 0.
 
-- **Reasoning:** Pass a reusable decision rule and a concrete example to `/update-reasoning` when recurring experience or the user’s explicit decision supports it, or when the example shows that existing guidance gives a wrong or incomplete answer. Let the writer compare existing rules and decide whether to skip, refine, merge or add. Evaluate the rules implicated by this lesson, not the entire store.
+- **Reasoning:** Pass a reusable decision rule and a concrete example to `/update-reasoning` when the interaction produced it — the work went wrong in a way the user’s own words exposed, quote the sentence that changed the conclusion, and the lesson is something you could not have derived by yourself. Let the writer compare existing rules and decide whether to skip, refine, merge or add. Evaluate the rules implicated by this lesson, not the entire store. Recurrence, and a lesson reached unaided, are not reasons to pass one; the episode already keeps them.
 - **Knowledge:** If the conversation produced a reusable finding worth looking up again across projects, pass the finding and its supporting evidence to `/update-knowledge`.
 
 Skip a lesson already saved in this conversation unless new evidence changes it. When nothing qualifies, skip the step. Under wrap-up, identify both calls as unattended. For `Needs review`, continue the remaining phases and report the item without counting it as saved.
