@@ -108,6 +108,7 @@ Use the awakened agent’s domain; if unknown, confirm it before selecting recor
 
 - **Add:** Read `knowledge-file-template`. Call `insert_memory(agent_id="<domain>", record_type="knowledge", title="<entry name>", tags=[…], content="<entry>", content_summary="<one-line summary>", template_version="<template stamp>")`. Copy the summary text verbatim from the entry’s `**Summary**` row. The insert creates the listing.
 - **Update:** Keep the record UUID. Read `get_memory(uuid, include_edit_context=true)` and use `edit_memory_body` for the affected text, including the body’s Summary row when it changes. Pass `expected_tenant` and `expected_revision` from the edit context; use the fresh context returned by each guarded write for the next. If the listing needs a different summary, use `edit_memory_metadata(uuid, content_summary=…)` with the same summary text and fresh guards. On conflict, reread before retrying.
+- **Archive:** `prepend_memory_body(uuid, text="> **Obsolete** — <reason>.\n\n")`, then `archive_memory(uuid)`. Verify it is archived and still readable by UUID. Never delete it.
 
 @end region
 
