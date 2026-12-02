@@ -146,6 +146,7 @@ Use `# Core Knowledge Base` in `[AGENT-MEMORY-PATH]/agent-[domain]/agent-memory-
 
 - **Add:** Use `[AGENT-MEMORY-PATH]/control-files/procedures/memory/resources/knowledge-file-template.md`, including its frontmatter tags. Create `[date]-[descriptive-theme].md` or `[domain-area].md` under `[AGENT-MEMORY-PATH]/agent-[domain]/knowledge-base/research/`. In the agent’s knowledge index, add `- **[Title](path)** - one-line summary`, copying the Summary text verbatim.
 - **Update:** Edit the existing file or shared passage in place and keep its path and links. If its Summary changes, copy the new text to the existing index line. A shared passage with no separate listing needs no index edit.
+- **Archive:** Prepend `> **Obsolete** — <reason>.` inside the entry file, move it to `archive/knowledge/<uuid>.md`, and remove its line from `# Core Knowledge Base` in `agent-memory-index.md`. Never delete the file.
 
 @end region
 

@@ -70,7 +70,7 @@ Mode: [fresh / delta since <previous successful update in this conversation>]
 
 Phase 1 — Reusable lessons (scope: [full session / delta since CUTOFF]):
 - Reasoning pattern: [added / refined / merged / skipped / Needs review] — [rule names and outcome; for review, the proposed change and what is needed]
-- Knowledge: [added / updated / skipped / Needs review] — [entry name and outcome; for review, the proposed change and what is needed]
+- Knowledge: [added / updated / archived / skipped / Needs review] — [entry name and outcome; for review, the proposed change and what is needed]
 
 Phase 2 — Session captured:
 - Episodic: [appended to / created] [name] — [brief theme]

@@ -136,7 +136,7 @@ def test_backend_mechanics_are_beside_steps_and_resources_remain_references():
         assert ("archive_memory(uuid)" if backend == "db" else "archive/reasoning/<uuid>.md") in (
             reasoning
         )
-        assert "update-knowledge" in caller.calls and "added / updated / skipped" in caller.text
+        assert "update-knowledge" in caller.calls and "added / updated / archived / skipped" in caller.text
     text = composed.compose("update-reasoning", "db").text.replace("\r\n", "\n")
     assert text.index("### § read-reasoning-store\n") < text.index("## 2. Save")
     assert text.index("### § save\n") > text.index("## 2. Save")
