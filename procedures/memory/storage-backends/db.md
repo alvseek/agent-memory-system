@@ -69,9 +69,9 @@ Use the awakened agent’s domain. If none is established, use `list_agents()` a
 @start region id="update-reasoning.save"
 ### § save
 
-- **Add:** Read `reasoning-pattern-template`, generate a fresh UUID, and use it in the body and the new record. Call `insert_memory(agent_id="<domain>", record_type="reasoning", uuid="<new UUID>", title="<rule name>", content="<rule>", template_version="<stamp from the template>")`.
-- **Refine:** Read the selected record with `get_memory(uuid, include_edit_context=true)`. Use `edit_memory_body` with its record UUID, exact old and replacement text, and the returned tenant and revision as `expected_tenant` and `expected_revision`. If the record changed, reread it and compare again.
-- **Merge:** Read the candidate records with edit context; save the survivor as for Refine. Read it back and verify coverage before retiring anything. Recheck each redundant record against the version compared, then use `archive_memory(uuid)` and verify it is archived and still readable by UUID. Never delete it. On a conflict or retry, reread the survivor and remaining active candidates before continuing; do not create a replacement record.
+- **Add:** Read `reasoning-pattern-template`, generate a fresh UUID, and use it in the body and the new record. Call `insert_memory(agent_id="<domain>", record_type="reasoning", uuid="<new UUID>", title="<rule name>", content="<rule>", template_version="<stamp from the template>")`. The new rule is private to this agent, and private rules are not in the always-on file, so nothing else needs refreshing.
+- **Refine:** Read the selected record with `get_memory(uuid, include_edit_context=true)`. Use `edit_memory_body` with its record UUID, exact old and replacement text, and the returned tenant and revision as `expected_tenant` and `expected_revision`. If the record changed, reread it and compare again. When the rule is shared (`agent_id` is null) or a `coding_reasoning` record, finish by telling the user that the always-on file installed on each machine (`~/.munnin/permanent-layer.md`) is now behind the store, and that the anchor command which installed it must be run again: `/anchor-memory` for a file holding the shared layer only, or the coding overlay's own anchor command for a file that also carries the coding lane, because `/anchor-memory` alone would drop that lane. Do not run it.
+- **Merge:** Read the candidate records with edit context; save the survivor as for Refine. Read it back and verify coverage before retiring anything. Recheck each redundant record against the version compared, then use `archive_memory(uuid)` and verify it is archived and still readable by UUID. Never delete it. When the survivor or any archived rule is shared or coding, give the user the same always-on notice as for Refine. On a conflict or retry, reread the survivor and remaining active candidates before continuing; do not create a replacement record.
 
 @end region
 
@@ -298,8 +298,10 @@ If `awaken` returns nothing for the domain, the inserts did not land. Report tha
 ### § fetch-permanent-layer
 
 `permanent_layer()` → `{version, hash, content, skipped}`. `content` is this tenant's
-universal RAS triggers, followed by one entry per reasoning rule: the rule's stored title,
-then its `Final Conclusion`. `version` is the newest `modified_date` among the records the
+universal RAS triggers, followed by one entry per reasoning rule: the rule's stored title
+with the first eight characters of its record id in brackets — a prefix `get_memory`
+accepts, so the full rule stays fetchable from the installed file — then its
+`Final Conclusion`. `version` is the newest `modified_date` among the records the
 block includes, and `hash` a content hash over the whole block; the hash is what tells a
 stale local copy from a current one. Only skip the content write if both the universal stamp
 and the actual body match; a stamp for another mode must be replaced even if the body matches.
