@@ -102,7 +102,7 @@ When no `tags:` line exists yet, add one beneath `project:` in the same block. T
 @start region id="update-reasoning.read-reasoning-store"
 ### § read-reasoning-store
 
-Compare the current `# DOMAIN REASONING MEMORY` in `[AGENT-MEMORY-PATH]/agent-[domain]/agent-core-memory.md` and `shared-memory/core-reasoning-memory.md` under the same memory root. For coding work, include `shared-memory/coding-reasoning-memory.md` when present. Reuse unchanged text from awakening; read new or changed blocks. Identify candidates by their owning file and UUID.
+Compare the current `# DOMAIN REASONING MEMORY` in `[AGENT-MEMORY-PATH]/agent-[domain]/agent-core-memory.md` and `shared-memory/core-reasoning-memory.md` under the same memory root. For coding work, include `shared-memory/coding-reasoning-memory.md` when present, for comparison only: its rules belong to the coding overlay's reasoning procedure, which is their only writer, so when one of them needs a change, report it for that procedure instead of editing it here. Reuse unchanged text from awakening; read new or changed blocks. Identify candidates by their owning file and UUID.
 
 @end region
 
